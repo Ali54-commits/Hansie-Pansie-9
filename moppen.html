@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Top 10 moppen</title><link rel="stylesheet" href="style.css"></head><body><nav class="nav">
+<a class="brand" href="index.html">HANSIE PANSIE 1</a>
+<a href="index.html">Home</a>
+<a href="strips.html">Strips</a>
+<a href="personages.html">Personages</a>
+<a href="moppen.html">Top 10 moppen</a>
+<a href="nieuws.html">Nieuws</a>
+<a href="makers.html">Makers</a>
+<a class="editlink" href="bewerk.html">Bewerk</a>
+</nav>
+<main class="page"><span class="label">Maandelijks bewerkt</span><h1>Top 10 moppen</h1><p class="lead">Elke maand wordt deze lijst vernieuwd.</p><div class="update"><b>Laatste update:</b> <span id="updateDatum"></span></div>
+<ol id="moppenLijst" class="ranking"></ol></main><footer>© Hansie Pansie 1 — Alistair • Jeff • Maurice</footer>
+<script>
+const standaardMoppen = [
+"Ik ben niet lui. Ik sta gewoon op energiebesparing.",
+"Waarom is een wiskundeboek somber? Omdat het vol problemen staat.",
+"Mijn huiswerk is niet weg. Het is op vakantie.",
+"Ik kom niet te laat, de les begint te vroeg.",
+"Waarom nam Hansie een ladder mee naar school? Hij wou naar een hogere klas.",
+"Ik heb mijn kamer opgeruimd. Alles ligt nu netjes onder mijn bed.",
+"Waarom praat de computer zacht? Omdat hij stille modus heeft.",
+"Hansie kreeg nul punten en zei: “Mooi rond getal.”",
+"Mijn agenda zit vol, dus ik heb hem dichtgedaan.",
+"Ik heb niet gespiekt. Mijn ogen gingen wandelen."
+];
+const standaardStrips = [
+{titel:"De grote pauzeknop", beschrijving:"Hansie noemt niets doen een plan.", afbeelding:"strip1.png"},
+{titel:"Het lege huiswerk", beschrijving:"Hansie heeft een uitleg die bijna slim klinkt.", afbeelding:""},
+{titel:"Opa weet het beter", beschrijving:"Opa Hansie geeft raad waar niemand om vroeg.", afbeelding:""},
+{titel:"De toets met gaten", beschrijving:"Hansie heeft antwoorden, maar niet op de vragen.", afbeelding:""}
+];
+</script>
+
+<script>
+const moppen = JSON.parse(localStorage.getItem("hansieMoppen") || JSON.stringify(standaardMoppen));
+const datum = localStorage.getItem("hansieUpdate") || "juni 2026";
+document.getElementById("updateDatum").textContent = datum;
+document.getElementById("moppenLijst").innerHTML = moppen.map((mop, i) => `<li><span>${i+1}</span><p>${mop}</p></li>`).join("");
+</script>
+</body></html>

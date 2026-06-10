@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Bewerk</title><link rel="stylesheet" href="style.css"></head><body><nav class="nav">
+<a class="brand" href="index.html">HANSIE PANSIE 1</a>
+<a href="index.html">Home</a>
+<a href="strips.html">Strips</a>
+<a href="personages.html">Personages</a>
+<a href="moppen.html">Top 10 moppen</a>
+<a href="nieuws.html">Nieuws</a>
+<a href="makers.html">Makers</a>
+<a class="editlink" href="bewerk.html">Bewerk</a>
+</nav>
+<main class="page editor">
+<span class="label">Alleen voor makers</span>
+<h1>Bewerk website</h1>
+<p class="lead">Met hetzelfde wachtwoord kun je hier de Top 10 moppen én de strips bewerken.</p>
+
+<div id="loginBox" class="editBox">
+  <h2>Wachtwoord nodig</h2>
+  <p>Vul het wachtwoord in om de bewerkpagina te openen.</p>
+  <input id="password" type="password" placeholder="Wachtwoord">
+  <button onclick="login()">Open editor</button>
+</div>
+
+<div id="editorBox" class="hidden">
+  <section class="editBox">
+    <h2>Top 10 moppen bewerken</h2>
+    <label>Laatste update</label>
+    <input id="datum" type="text" placeholder="bijvoorbeeld juli 2026">
+    <div id="mopVelden"></div>
+    <button onclick="opslaanMoppen()">Moppen opslaan</button>
+    <p id="meldingMoppen"></p>
+  </section>
+
+  <section class="editBox">
+    <h2>Strips bewerken</h2>
+    <p>Hier kun je titels, beschrijvingen en afbeeldingen aanpassen.</p>
+    <div id="stripVelden"></div>
+    <button onclick="opslaanStrips()">Strips opslaan</button>
+    <p id="meldingStrips"></p>
+  </section>
+
+  <section class="editBox">
+    <h2>Reset</h2>
+    <button class="secondary" onclick="resetAlles()">Alles terug naar standaard</button>
+  </section>
+</div>
+</main><footer>© Hansie Pansie 1 — Alistair • Jeff • Maurice</footer>
+<script>
+const standaardMoppen = [
+"Ik ben niet lui. Ik sta gewoon op energiebesparing.",
+"Waarom is een wiskundeboek somber? Omdat het vol problemen staat.",
+"Mijn huiswerk is niet weg. Het is op vakantie.",
+"Ik kom niet te laat, de les begint te vroeg.",
+"Waarom nam Hansie een ladder mee naar school? Hij wou naar een hogere klas.",
+"Ik heb mijn kamer opgeruimd. Alles ligt nu netjes onder mijn bed.",
+"Waarom praat de computer zacht? Omdat hij stille modus heeft.",
+"Hansie kreeg nul punten en zei: “Mooi rond getal.”",
+"Mijn agenda zit vol, dus ik heb hem dichtgedaan.",
+"Ik heb niet gespiekt. Mijn ogen gingen wandelen."
+];
+const standaardStrips = [
+{titel:"De grote pauzeknop", beschrijving:"Hansie noemt niets doen een plan.", afbeelding:"strip1.png"},
+{titel:"Het lege huiswerk", beschrijving:"Hansie heeft een uitleg die bijna slim klinkt.", afbeelding:""},
+{titel:"Opa weet het beter", beschrijving:"Opa Hansie geeft raad waar niemand om vroeg.", afbeelding:""},
+{titel:"De toets met gaten", beschrijving:"Hansie heeft antwoorden, maar niet op de vragen.", afbeelding:""}
+];
+</script>
+
+<script>
+function login(){
+  if(document.getElementById("password").value === "hansie"){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("editorBox").classList.remove("hidden");
+    laadMoppen();
+    laadStrips();
+  } else {
+    alert("Fout wachtwoord");
+  }
+}
+
+function laadMoppen(){
+  const moppen = JSON.parse(localStorage.getItem("hansieMoppen") || JSON.stringify(standaardMoppen));
+  document.getElementById("datum").value = localStorage.getItem("hansieUpdate") || "juni 2026";
+  document.getElementById("mopVelden").innerHTML = moppen.map((mop, i) =>
+    `<label>Mop ${i+1}</label><textarea id="mop${i}">${mop}</textarea>`
+  ).join("");
+}
+
+function opslaanMoppen(){
+  const nieuweMoppen = [];
+  for(let i=0;i<10;i++){ nieuweMoppen.push(document.getElementById("mop"+i).value); }
+  localStorage.setItem("hansieMoppen", JSON.stringify(nieuweMoppen));
+  localStorage.setItem("hansieUpdate", document.getElementById("datum").value);
+  document.getElementById("meldingMoppen").textContent = "Moppen opgeslagen!";
+}
+
+function laadStrips(){
+  const strips = JSON.parse(localStorage.getItem("hansieStrips") || JSON.stringify(standaardStrips));
+  document.getElementById("stripVelden").innerHTML = strips.map((s, i) => `
+    <div class="stripEdit">
+      <h3>Strip ${i+1}</h3>
+      <label>Titel</label><input id="stripTitel${i}" value="${s.titel}">
+      <label>Beschrijving</label><textarea id="stripBeschrijving${i}">${s.beschrijving}</textarea>
+      <label>Afbeelding</label>
+      <input id="stripAfbeelding${i}" value="${s.afbeelding}" placeholder="Bijvoorbeeld: mijnstrip.png">
+      <div class="specialMode">
+        <b>Speciale afbeelding-modus:</b>
+        <p>Upload je afbeelding naar GitHub naast index.html en vul hier exact de bestandsnaam in, bijvoorbeeld <b>strip-mei.png</b>.</p>
+      </div>
+    </div>
+  `).join("");
+}
+
+function opslaanStrips(){
+  const nieuweStrips = [];
+  for(let i=0;i<4;i++){
+    nieuweStrips.push({
+      titel: document.getElementById("stripTitel"+i).value,
+      beschrijving: document.getElementById("stripBeschrijving"+i).value,
+      afbeelding: document.getElementById("stripAfbeelding"+i).value
+    });
+  }
+  localStorage.setItem("hansieStrips", JSON.stringify(nieuweStrips));
+  document.getElementById("meldingStrips").textContent = "Strips opgeslagen!";
+}
+
+function resetAlles(){
+  localStorage.removeItem("hansieMoppen");
+  localStorage.removeItem("hansieUpdate");
+  localStorage.removeItem("hansieStrips");
+  laadMoppen();
+  laadStrips();
+}
+</script>
+</body></html>
